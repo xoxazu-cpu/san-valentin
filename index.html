@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Universal mobile-friendly sections */
+        section {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(45deg);
+            animation: float 8s infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -7.5px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 7.5px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(45deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(45deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Music control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
+            color: #ff1493;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.05);
+        }
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.95) 0%, rgba(220, 20, 60, 0.95) 100%);
+            padding: 60px 20px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5);
+            }
+            50% {
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.8);
+            }
+        }
+
+        .hero .subtitle {
+            font-size: 1.2em;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+
+        /* Floating hearts with aura */
+        .floating-hearts-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            width: 100%;
+            max-width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .heart-glow {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            animation: floatGlow 6s ease-in-out infinite;
+        }
+
+        .heart-glow::before {
+            content: '💗';
+            font-size: 20px;
+            position: absolute;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .heart-glow::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.6) 0%, rgba(255, 182, 193, 0.3) 50%, transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: auraGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-40px) translateX(30px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes auraGlow {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Starry sky with love constellation */
+        .starry-sky {
+            background: linear-gradient(to bottom, #0a0e27 0%, #1a1a3e 50%, #2d1b4e 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        .constellation-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform-origin: left center;
+        }
+
+        .moon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f9f9f9 0%, #e0e0e0 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.8), inset -10px -10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .constellation-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Tulip garden with falling petals */
+        .tulip-garden {
+            background: linear-gradient(to bottom, #E8F5E9 0%, #C8E6C9 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+        }
+
+        .tulip-flower {
+            position: absolute;
+            bottom: 20px;
+            width: 50px;
+            height: 70px;
+            animation: tulipGrow 2s ease-out;
+        }
+
+        .tulip-flower::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(to bottom, #558B2F, #33691E);
+        }
+
+        .tulip-bloom {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+        }
+
+        @keyframes tulipGrow {
+            from {
+                transform: scale(0) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .tulip-petal-fall {
+            position: absolute;
+            width: 18px;
+            height: 22px;
+            background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+            border-radius: 50% 50% 50% 0;
+            animation: tulipPetalFall 8s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes tulipPetalFall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(400px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .tulip-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #2E7D32;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+
+        /* Romantic sunset */
+        .sunset-section {
+            background: linear-gradient(to bottom, 
+                #FF6B6B 0%, 
+                #FF8E53 25%, 
+                #FFA07A 50%, 
+                #FFB6C1 75%, 
+                #DDA0DD 100%
+            );
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+        }
+
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #FFD700 0%, #FF6347 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.8);
+            animation: sunGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes sunGlow {
+            0%, 100% {
+                box-shadow: 0 0 60px rgba(255, 215, 0, 0.8);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(255, 215, 0, 1);
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .silhouette-couple {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 80px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        .sunset-text {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 90%;
+        }
+
+        /* Colorful butterflies */
+        .butterfly-section {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+        }
+
+        .butterfly {
+            position: absolute;
+            font-size: 35px;
+            animation: butterflyFly 8s ease-in-out infinite;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes butterflyFly {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, -50px) rotate(10deg);
+            }
+            50% {
+                transform: translate(200px, 0) rotate(-5deg);
+            }
+            75% {
+                transform: translate(100px, 50px) rotate(15deg);
+            }
+        }
+
+        .butterfly-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #2E7D32;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+
+        /* Floating lantern */
+        .lantern-section {
+            background: linear-gradient(to bottom, #1a1a3e 0%, #2d1b4e 100%);
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .lantern {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+            border-radius: 40% 40% 50% 50%;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+            animation: lanternFloat 10s ease-in-out infinite;
+        }
+
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: rgba(255, 215, 0, 0.5);
+        }
+
+        .lantern::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+        }
+
+        @keyframes lanternFloat {
+            0% {
+                transform: translateY(400px) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .lantern-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #FFD700;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Candle path */
+        .candle-path {
+            background: linear-gradient(to bottom, #2c1810 0%, #1a1a1a 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+        }
+
+        .candle {
+            position: relative;
+            display: inline-block;
+            width: 30px;
+            height: 60px;
+            background: linear-gradient(to bottom, #f5e6d3, #d4a574);
+            border-radius: 5px 5px 0 0;
+            margin: 0 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, #FFD700 0%, #FF6347 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: flicker 2s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .candle-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .candle-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #FFD700;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        .content-section {
+            background: white;
+            padding: 50px 20px;
+            margin: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        .content-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #ff1493;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            word-wrap: break-word;
+            padding: 0 10px;
+        }
+
+        /* Countdown - cleaner */
+        .countdown {
+            background: linear-gradient(135deg, #ff1493 0%, #c2185b 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .countdown h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .countdown-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .time-unit .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .time-unit .label {
+            font-size: 0.85em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Photo gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px auto;
+            max-width: 100%;
+            padding: 0 10px;
+        }
+
+        .photo-item {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            /* Photobooth frame style - optimized for mobile */
+            border: 10px solid white;
+            border-bottom: 25px solid white;
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-5px) rotate(-1deg);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-item:nth-child(even):hover {
+            transform: translateY(-5px) rotate(1deg);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            font-size: 0.9em;
+            color: #999;
+            padding: 20px;
+        }
+
+        .photo-placeholder::before {
+            content: '📷';
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Tulip field */
+        /* Love letter - shorter version */
+        .love-letter {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(194, 24, 91, 0.1);
+            margin: 20px 0;
+            border-left: 5px solid #ff1493;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #ff1493;
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Proposal section */
+        .proposal-section {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f0 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .proposal-section h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8em;
+            color: #ff1493;
+            margin: 30px 0;
+        }
+
+        .proposal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff1493 0%, #c2185b 100%);
+            color: white;
+            padding: 20px 60px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-yes:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6);
+        }
+
+        .btn-no {
+            background: #e0e0e0;
+            color: #666;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Success modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 450px;
+            margin: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); }
+            to { transform: scale(1); }
+        }
+
+        .modal-content h2 {
+            color: #ff1493;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .modal-heart {
+            font-size: 6em;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.2); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff1493 0%, #c2185b 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            position: fixed;
+            animation: confetti-fall 3s linear;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design for mobile */
+        @media (max-width: 768px) {
+            /* Music control */
+            .music-control {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+                font-size: 0.8em;
+            }
+
+            /* Hero section */
+            .hero {
+                padding: 50px 15px 30px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+                line-height: 1.2;
+            }
+
+            .hero .subtitle {
+                font-size: 1em;
+            }
+
+            /* All sections padding */
+            .floating-hearts-section,
+            .starry-sky,
+            .tulip-garden,
+            .sunset-section,
+            .butterfly-section,
+            .lantern-section,
+            .candle-path,
+            .countdown,
+            .content-section {
+                padding: 40px 15px;
+            }
+
+            /* Section titles */
+            .content-section h2,
+            .floating-hearts-section h2,
+            .tulip-text,
+            .constellation-text,
+            .sunset-text,
+            .butterfly-text,
+            .lantern-text,
+            .candle-text {
+                font-size: 1.5em !important;
+                line-height: 1.4;
+                padding: 0 10px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            /* Countdown timer */
+            .countdown-timer {
+                gap: 10px;
+                max-width: 100%;
+            }
+
+            .time-unit {
+                padding: 20px 10px;
+            }
+
+            .time-unit .number {
+                font-size: 2em;
+            }
+
+            .time-unit .label {
+                font-size: 0.75em;
+            }
+
+            /* Photo gallery */
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin: 20px 0;
+            }
+
+            .photo-item {
+                border: 8px solid white;
+                border-bottom: 20px solid white;
+            }
+
+            /* Love letter */
+            .love-letter {
+                padding: 25px 15px;
+                font-size: 1em;
+            }
+
+            .signature {
+                font-size: 1.1em;
+            }
+
+            /* Proposal section */
+            .proposal-section {
+                padding: 50px 15px;
+            }
+
+            .proposal-section h2 {
+                font-size: 1.5em !important;
+            }
+
+            .proposal-section h1 {
+                font-size: 2em;
+                line-height: 1.3;
+            }
+
+            .proposal-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-yes {
+                padding: 18px 50px;
+                font-size: 1.2em;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .btn-no {
+                padding: 18px 35px;
+                font-size: 1em;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            /* Modal */
+            .modal-content {
+                padding: 40px 25px;
+                margin: 15px;
+            }
+
+            .modal-content h2 {
+                font-size: 2.2em;
+            }
+
+            .modal-heart {
+                font-size: 4.5em;
+            }
+
+            /* Candles */
+            .candle-container {
+                gap: 8px;
+            }
+
+            .candle {
+                width: 25px;
+                height: 50px;
+                margin: 0 8px;
+            }
+
+            /* Moon */
+            .moon {
+                width: 60px;
+                height: 60px;
+                top: 20px;
+                right: 20px;
+            }
+
+            /* Sun */
+            .sun {
+                width: 100px;
+                height: 100px;
+            }
+
+            .silhouette-couple {
+                font-size: 60px;
+            }
+
+            /* Hearts and butterflies sizing */
+            .heart-glow {
+                width: 18px;
+                height: 18px;
+            }
+
+            .heart-glow::before {
+                font-size: 18px;
+            }
+
+            .butterfly {
+                font-size: 30px;
+            }
+
+            /* Lanterns */
+            .lantern {
+                width: 50px;
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .hero .subtitle {
+                font-size: 0.95em;
+            }
+            
+            .time-unit .number {
+                font-size: 1.8em;
+            }
+
+            .time-unit .label {
+                font-size: 0.7em;
+            }
+
+            .proposal-section h1 {
+                font-size: 1.8em;
+            }
+
+            .modal-content h2 {
+                font-size: 2em;
+            }
+
+            .btn-yes {
+                font-size: 1.1em;
+                padding: 16px 40px;
+            }
+
+            .photo-gallery {
+                gap: 10px;
+            }
+
+            /* Smaller elements on very small screens */
+            .photo-item {
+                border: 6px solid white;
+                border-bottom: 15px solid white;
+            }
+
+            .tulip-flower {
+                width: 40px;
+                height: 60px;
+            }
+
+            .tulip-bloom {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.6em;
+            }
+
+            .time-unit {
+                padding: 15px 8px;
+            }
+
+            .time-unit .number {
+                font-size: 1.6em;
+            }
+
+            .proposal-section h1 {
+                font-size: 1.6em;
+            }
+
+            .btn-yes {
+                font-size: 1em;
+                padding: 15px 35px;
+            }
+
+            .photo-item {
+                border: 5px solid white;
+                border-bottom: 12px solid white;
+            }
+
+            .photo-gallery {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background music -->
+    <audio id="bgMusic" loop>
+        <source src="lo-tienes-todo.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music control -->
+    <div class="music-control" onclick="toggleMusic()">
+        <span id="musicIcon">🎵</span>
+        <span id="musicText">Música</span>
+    </div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Tengo Algo Especial Que Decirte 💕</h1>
+                <p class="subtitle">Un viaje mágico que termina con una pregunta importante</p>
+            </div>
+        </section>
+
+        <!-- Floating Hearts with Aura -->
+        <section class="floating-hearts-section" id="heartsSection">
+            <h2 style="text-align: center; color: white; font-family: 'Playfair Display', serif; font-size: 2.2em; margin-bottom: 30px;">
+                Corazones Que Brillan Por Ti 💗
+            </h2>
+        </section>
+
+        <!-- Starry Sky with Love Constellation -->
+        <section class="starry-sky" id="starrySection">
+            <div class="moon"></div>
+            <p class="constellation-text">
+                Las estrellas se alinean para nosotros ✨
+            </p>
+        </section>
+
+        <!-- Tulip Garden with Falling Petals -->
+        <section class="tulip-garden" id="tulipSection">
+            <p class="tulip-text">
+                Un Jardín de Tulipanes Para Ti 🌷
+            </p>
+        </section>
+
+        <!-- Romantic Sunset -->
+        <section class="sunset-section">
+            <div class="sun"></div>
+            <div class="silhouette-couple">💑</div>
+            <p class="sunset-text">
+                Contigo cada atardecer es perfecto
+            </p>
+        </section>
+
+        <!-- Colorful Butterflies -->
+        <section class="butterfly-section" id="butterflySection">
+            <p class="butterfly-text">
+                Mariposas de Amor 🦋
+            </p>
+        </section>
+
+        <!-- Floating Lanterns -->
+        <section class="lantern-section" id="lanternSection">
+            <p class="lantern-text">
+                Como las linternas que iluminan el cielo,<br>
+                tú iluminas mi vida
+            </p>
+        </section>
+
+        <!-- Candle Path -->
+        <section class="candle-path">
+            <p class="candle-text">
+                Un Camino Iluminado Hacia Tu Corazón
+            </p>
+            <div class="candle-container">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+        </section>
+
+        <!-- Countdown to Valentine's -->
+        <section class="countdown">
+            <h2>Faltan Para San Valentín</h2>
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Días</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Horas</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Min</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Seg</span>
+                </div>
+            </div>
+            <p style="font-size: 1.1em; margin-top: 20px; opacity: 0.95;">
+                Y cada segundo que pasa quiero estar contigo
+            </p>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="content-section">
+            <h2>Momentos Especiales Que Atesoro Contigo 📸</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px; font-style: italic;">
+                Y faltan muchos más por tener
+            </p>
+            
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="images/mar1.PNG" alt="Momento 1">
+                </div>
+                <div class="photo-item">
+                    <img src="images/mar2.PNG" alt="Momento 2">
+                </div>
+                <div class="photo-item">
+                    <img src="images/mar3.PNG" alt="Momento 3">
+                </div>
+                <div class="photo-item">
+                    <img src="images/mar4.PNG" alt="Momento 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter - Short Version -->
+        <section class="content-section">
+            <h2>Desde Mi Corazón</h2>
+            <div class="love-letter">
+                <p style="font-family: 'Lato', sans-serif; font-size: 0.95em;"><strong>Mi Cachetona,</strong></p>
+                <p>
+                    Como las linternas que iluminaban el cielo de Rapunzel, 
+                    tú iluminas mi vida. Eres mi luz en la oscuridad, 
+                    mi guía y mi paz.
+                </p>
+                <p>
+                    Cada día contigo es una nueva aventura, un nuevo sueño que se hace realidad. 
+                    Este San Valentín quiero que sepas que mi amor por ti no tiene límites.
+                </p>
+                <p>
+                    Eres mi presente y mi futuro, mi razón de ser y mi felicidad.
+                </p>
+                <p style="font-size: 1.1em; color: #ff1493; font-weight: 600;">
+                    Te amo mucho mi cachetonsitaaaa!!!
+                </p>
+                <div class="signature">
+                    Con todo mi amor,<br>Hoy y siempre ❤️
+                </div>
+            </div>
+        </section>
+
+        <!-- The Big Question -->
+        <section class="proposal-section">
+            <h2 style="color: #ff1493; font-size: 1.8em; margin-bottom: 20px;">
+                Y Ahora... La Pregunta Más Importante
+            </h2>
+            
+            <h1>¿Quieres Ser Mi Valentín? 💖</h1>
+
+            <div class="proposal-buttons">
+                <button class="btn-yes" onclick="sayYes()">
+                    ¡SÍ! 💕
+                </button>
+                <button class="btn-no" onclick="sayNo(this)" id="noBtn">
+                    No...
+                </button>
+            </div>
+
+            <p style="color: #999; font-size: 0.95em; margin-top: 25px;">
+                Solo hay una respuesta correcta 😉
+            </p>
+        </section>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-heart">💝</div>
+            <h2>¡Lo Sabía!</h2>
+            <p style="font-size: 1.2em; color: #666; margin: 25px 0;">
+                ¡Eres mi Valentín! 💕
+            </p>
+            <p style="color: #999;">
+                Este será el mejor San Valentín de nuestras vidas
+            </p>
+            <button class="btn" onclick="closeModal()">
+                ¡Te Amo! 💖
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Music control
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            const musicIcon = document.getElementById('musicIcon');
+            const musicText = document.getElementById('musicText');
+            
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+                musicText.textContent = 'Música';
+            } else {
+                music.play();
+                musicIcon.textContent = '🎶';
+                musicText.textContent = 'Pausar';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Create floating hearts
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(heart);
+        }
+
+        // Valentine's countdown
+        function updateCountdown() {
+            const valentine = new Date('2026-02-14T00:00:00');
+            const now = new Date();
+            const diff = valentine - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                // Si ya pasó San Valentín, mostrar el siguiente año
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Create floating hearts with aura
+        const heartsSection = document.getElementById('heartsSection');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-glow';
+            heart.style.left = Math.random() * 90 + '%';
+            heart.style.top = Math.random() * 80 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heartsSection.appendChild(heart);
+        }
+
+        // Create stars and constellation
+        const starrySection = document.getElementById('starrySection');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starrySection.appendChild(star);
+        }
+
+        // Create heart constellation
+        const heartShape = [
+            {x: 40, y: 30}, {x: 45, y: 25}, {x: 50, y: 20}, {x: 55, y: 25}, {x: 60, y: 30},
+            {x: 62, y: 35}, {x: 60, y: 40}, {x: 55, y: 45}, {x: 50, y: 50},
+            {x: 45, y: 45}, {x: 40, y: 40}, {x: 38, y: 35}
+        ];
+
+        heartShape.forEach((point, index) => {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = point.x + '%';
+            star.style.top = point.y + '%';
+            star.style.width = '5px';
+            star.style.height = '5px';
+            star.style.boxShadow = '0 0 15px rgba(255, 105, 180, 1)';
+            star.style.background = '#FFB6C1';
+            starrySection.appendChild(star);
+
+            if (index < heartShape.length - 1) {
+                const line = document.createElement('div');
+                line.className = 'constellation-line';
+                const nextPoint = heartShape[index + 1];
+                const dx = nextPoint.x - point.x;
+                const dy = nextPoint.y - point.y;
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                
+                line.style.left = point.x + '%';
+                line.style.top = point.y + '%';
+                line.style.width = length + '%';
+                line.style.transform = `rotate(${angle}deg)`;
+                starrySection.appendChild(line);
+            }
+        });
+
+        // Create tulips and falling petals
+        const tulipSection = document.getElementById('tulipSection');
+        const tulipPositions = [10, 20, 35, 50, 65, 80, 90];
+        const tulipEmojis = ['🌷', '🌷', '🌷', '🌷', '🌷', '🌷', '🌷'];
+        const tulipColors = [
+            'filter: hue-rotate(0deg)',      // Rosa
+            'filter: hue-rotate(280deg)',    // Morado
+            'filter: hue-rotate(40deg)',     // Amarillo
+            'filter: hue-rotate(320deg)',    // Rosa claro
+            'filter: hue-rotate(0deg)',      // Rosa
+            'filter: hue-rotate(280deg)',    // Morado
+            'filter: hue-rotate(40deg)'      // Amarillo
+        ];
+        
+        tulipPositions.forEach((pos, index) => {
+            setTimeout(() => {
+                const tulip = document.createElement('div');
+                tulip.className = 'tulip-flower';
+                tulip.style.left = pos + '%';
+                
+                const bloom = document.createElement('div');
+                bloom.className = 'tulip-bloom';
+                bloom.textContent = tulipEmojis[index];
+                bloom.style.cssText = tulipColors[index];
+                
+                tulip.appendChild(bloom);
+                tulipSection.appendChild(tulip);
+            }, index * 300);
+        });
+
+        // Create falling tulip petals
+        setInterval(() => {
+            const petal = document.createElement('div');
+            petal.className = 'tulip-petal-fall';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            
+            // Random colors for petals
+            const petalColors = [
+                'linear-gradient(135deg, #FF69B4, #FFB6C1)',
+                'linear-gradient(135deg, #DDA0DD, #E0B0FF)',
+                'linear-gradient(135deg, #FFD700, #FFA500)',
+                'linear-gradient(135deg, #FFB6C1, #FFC0CB)'
+            ];
+            petal.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+            
+            tulipSection.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 8000);
+        }, 500);
+
+        // Create butterflies
+        const butterflySection = document.getElementById('butterflySection');
+        const butterflyEmojis = ['🦋', '🦋', '🦋', '🦋', '🦋'];
+        const butterflyColors = ['filter: hue-rotate(0deg)', 'filter: hue-rotate(90deg)', 'filter: hue-rotate(180deg)', 'filter: hue-rotate(270deg)', 'filter: hue-rotate(320deg)'];
+        
+        butterflyEmojis.forEach((emoji, index) => {
+            const butterfly = document.createElement('div');
+            butterfly.className = 'butterfly';
+            butterfly.textContent = emoji;
+            butterfly.style.left = (index * 15 + 10) + '%';
+            butterfly.style.top = (Math.random() * 60 + 20) + '%';
+            butterfly.style.cssText += butterflyColors[index];
+            butterfly.style.animationDelay = (index * 1.5) + 's';
+            butterflySection.appendChild(butterfly);
+        });
+
+        // Create floating lanterns
+        const lanternSection = document.getElementById('lanternSection');
+        setInterval(() => {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.left = (Math.random() * 80 + 10) + '%';
+            lantern.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            lanternSection.appendChild(lantern);
+            
+            setTimeout(() => lantern.remove(), 15000);
+        }, 2000);
+
+        // Proposal buttons
+        function sayYes() {
+            createConfetti();
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        let noClickCount = 0;
+        const noMessages = [
+            "¿Estás segura? 🥺",
+            "Dale una segunda oportunidad 💕",
+            "Por favor... 🥹",
+            "¡Solo di que SÍ! ❤️"
+        ];
+
+        function sayNo(button) {
+            const yesBtn = document.querySelector('.btn-yes');
+            const currentSize = parseFloat(getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 5) + 'px';
+            yesBtn.style.padding = (20 + noClickCount * 5) + 'px ' + (60 + noClickCount * 10) + 'px';
+            
+            if (noClickCount < noMessages.length) {
+                button.textContent = noMessages[noClickCount];
+                noClickCount++;
+            } else {
+                button.style.display = 'none';
+            }
+            
+            // Move no button randomly on mobile
+            const randomX = (Math.random() - 0.5) * 100;
+            const randomY = (Math.random() - 0.5) * 50;
+            button.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#ff1493', '#ff69b4', '#ffc0cb', '#ff0000', '#ff6347'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // INSTRUCCIONES PARA AGREGAR FOTOS:
+        // Encuentra <div class="photo-placeholder"> y reemplaza TODO ese div con:
+        // <img src="nombre-de-tu-foto.jpg" alt="Descripción">
+        // 
+        // Ejemplo:
+        // <img src="primera-cita.jpg" alt="Primera cita">
+        // 
+        // Pon las fotos en la misma carpeta que este archivo HTML
+    </script>
+</body>
+</html>
